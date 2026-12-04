@@ -31,7 +31,7 @@ echo "--> 正在同步外部自定义插件仓库..."
 [ ! -d "package/custom-apps/rtp2httpd" ] && git clone --depth=1 https://github.com/stackia/rtp2httpd.git package/custom-apps/rtp2httpd || true
 [ ! -d "package/custom-apps/openwrt-honk" ] && git clone --depth=1 https://github.com/kenzok8/openwrt-honk.git package/custom-apps/openwrt-honk || true
 
-# SQM 使用官方 feeds 中的 sqm-scripts / luci-app-sqm，无需克隆源码
+# SQM QoS 已按要求移除（sqm-scripts / luci-app-sqm 均不编译）
 # 新增 LuCI 插件：gaobin89 的上网时间控制 (js 分支)、sirpdboy 的设备关机插件
 # 仓库内 Makefile 位于同名子目录，feeds install -a 会递归扫描注册
 echo "--> 正在同步时间控制与关机插件源码..."
