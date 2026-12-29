@@ -29,6 +29,13 @@ echo "--> 正在同步外部自定义插件仓库..."
 [ ! -d "package/custom-apps/openwrt-daede" ] && git clone --depth=1 https://github.com/kenzok8/openwrt-daede.git package/custom-apps/openwrt-daede || true
 [ ! -d "package/custom-apps/openwrt-honk" ] && git clone --depth=1 https://github.com/kenzok8/openwrt-honk.git package/custom-apps/openwrt-honk || true
 
+# 新增 LuCI 插件：时间控制 (gaobin89, js 分支)、设备关机 (sirpdboy)、Vantage 主题与仪表盘 (anothaDev)
+# 仓库内 Makefile 位于同名子目录，feeds install -a 会递归扫描注册
+echo "--> 正在同步时间控制、设备关机与 Vantage 主题源码..."
+[ ! -d "package/custom-apps/gaobin89-timecontrol/.git" ] && git clone --depth=1 -b js https://github.com/gaobin89/luci-app-timecontrol.git package/custom-apps/gaobin89-timecontrol || true
+[ ! -d "package/custom-apps/luci-app-poweroffdevice/.git" ] && git clone --depth=1 -b master https://github.com/sirpdboy/luci-app-poweroffdevice.git package/custom-apps/luci-app-poweroffdevice || true
+[ ! -d "package/custom-apps/luci-theme-vantage/.git" ] && git clone --depth=1 -b main https://github.com/anothaDev/luci-theme-vantage.git package/custom-apps/luci-theme-vantage || true
+
 # 同步 Passwall 官方维护的最权威 Loyalsoldier v2ray-geodata 规则包 (支持 telegram 标签)
 echo "--> 正在同步 Loyalsoldier v2ray-geodata 规则包定义..."
 mkdir -p package/custom-apps/v2ray-geodata
