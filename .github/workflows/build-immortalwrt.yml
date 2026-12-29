@@ -237,7 +237,7 @@ jobs:
             - 原生 eBPF Daede / Honk 双引擎按需选用
             - 突破 208KB 远古套接字限制，64MB 满血网络栈调优
             - 纯血 Firewall4 (fw4) + Nftables + FullCone NAT1
-            - 原生 Tailscale 异地组网 (已移除 WireGuard 及其单独依赖)
+            - 原生 WireGuard 异地组网 (已移除 Tailscale 及相关组件)
             - 开机网络自适应与 TTYD 免密登录
           - **文件校验**：请比对附件中的 `sha256sums.txt`
         files: |
@@ -274,6 +274,10 @@ jobs:
         OPENLIST_USER: ${{ secrets.OPENLIST_USER }}
         OPENLIST_PASS: ${{ secrets.OPENLIST_PASS }}
       run: |
+        if [ -z "$OPENLIST_URL" ] || [ -z "$OPENLIST_USER" ] || [ -z "$OPENLIST_PASS" ]; then
+          echo "--> 未配置 OPENLIST_URL / OPENLIST_USER / OPENLIST_PASS secrets，跳过 OpenList 上传（非致命）"
+          exit 0
+        fi
         python3 "$GITHUB_WORKSPACE/.github/scripts/upload_openlist.py" "${{ env.FIRMWARE_PATH }}"
 
     - name: 自动清理历史旧 Actions 记录与产物 (Clean Older Runs & Artifacts)

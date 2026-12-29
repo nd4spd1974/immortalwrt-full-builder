@@ -209,13 +209,10 @@ update_json_order "luci-app-daede" "*luci-app-daede*" "luci-app-daede.json" "adm
 # --- 2. honk (order: 20) ---
 update_json_order "luci-app-honk" "*luci-app-honk*" "luci-app-honk.json" "admin/services/honk" 20 ""
 
-# --- 3. tailscale (order: 30) ---
-update_json_order "luci-app-tailscale-community" "*luci-app-tailscale-community*" "luci-app-tailscale-community.json" "admin/services/tailscale" 30 ""
-
-# --- 4. upnp (order: 40) ---
+# --- 3. upnp (order: 40) ---
 update_json_order "luci-app-upnp" "*luci-app-upnp*" "luci-app-upnp.json" "admin/services/upnp" 40 ""
 
-# --- 5. dockerman (order: 50 & 统一显示名为 Docker) ---
+# --- 4. dockerman (order: 50 & 统一显示名为 Docker) ---
 update_json_order "luci-app-dockerman" "*luci-app-dockerman*" "luci-app-dockerman.json" "admin/services/dockerman" 50 "Docker"
 if package_selected "luci-app-dockerman"; then
   find package/ feeds/ -type f -path "*luci-app-dockerman*" -name "*.po" \
