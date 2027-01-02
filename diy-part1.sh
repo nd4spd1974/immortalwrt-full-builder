@@ -36,6 +36,11 @@ echo "--> 正在同步时间控制、设备关机与 Vantage 主题源码..."
 [ ! -d "package/custom-apps/luci-app-poweroffdevice/.git" ] && git clone --depth=1 -b master https://github.com/sirpdboy/luci-app-poweroffdevice.git package/custom-apps/luci-app-poweroffdevice || true
 [ ! -d "package/custom-apps/luci-theme-vantage/.git" ] && git clone --depth=1 -b main https://github.com/anothaDev/luci-theme-vantage.git package/custom-apps/luci-theme-vantage || true
 
+# 新增 QoS 流量控制插件：iQoS (ilxp/iqos-openwrt，同时提供 iqos 引擎包与 luci-app-iqos 配置界面)
+# 仓库根目录下并列 iqos/ 与 luci-app-iqos/ 两个软件包目录，feeds install -a 会递归扫描注册
+echo "--> 正在同步 iQoS 流量控制插件 (ilxp/iqos-openwrt) 源码..."
+[ ! -d "package/custom-apps/iqos-openwrt/.git" ] && git clone --depth=1 https://github.com/ilxp/iqos-openwrt.git package/custom-apps/iqos-openwrt || true
+
 # 同步 Passwall 官方维护的最权威 Loyalsoldier v2ray-geodata 规则包 (支持 telegram 标签)
 echo "--> 正在同步 Loyalsoldier v2ray-geodata 规则包定义..."
 mkdir -p package/custom-apps/v2ray-geodata
